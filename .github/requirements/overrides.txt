@@ -1,0 +1,7 @@
+# Overrides for the publish.txt hash lock (uv pip compile --override).
+# comfy-cli 1.29.0 requires semver~=3.0.2, which excludes semver 3.1.3, the
+# release that fixes GHSA-3qgw-g8j9-rcg4 (a ReDoS in Version.bump_build).
+# comfy-cli only parses and compares versions, which 3.1.3 supports; the
+# Check workflow installs this lock and runs comfy-cli on every pull request.
+# Remove this line once a comfy-cli release accepts semver 3.1.
+semver==3.1.3

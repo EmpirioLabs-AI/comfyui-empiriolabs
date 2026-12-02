@@ -29,8 +29,26 @@ jobs:
 
       - name: Install comfy-cli
         run: |
-          python -m pip install --require-hashes --only-binary :all: \
+          python -m pip install --require-hashes --no-deps --only-binary :all: \
             -r .github/requirements/publish.txt
+
+      - name: Check the installed set
+        # The lock installs with --no-deps because .github/requirements/overrides.txt
+        # raises semver past comfy-cli's semver~=3.0.2 to 3.1.3, the release that
+        # fixes GHSA-3qgw-g8j9-rcg4. Fails if pip check reports anything else, or if
+        # semver is older than 3.1.3 (a lock regenerated without the override).
+        shell: python
+        run: |
+          import importlib.metadata, subprocess, sys
+          report = subprocess.run([sys.executable, "-m", "pip", "check"], capture_output=True, text=True).stdout
+          print(report)
+          problems = [line for line in report.splitlines() if line
+                      and not line.startswith("No broken requirements")
+                      and not (line.startswith("comfy-cli ") and " has requirement semver" in line)]
+          version = importlib.metadata.version("semver")
+          if tuple(int(part) for part in version.split(".")[:3]) < (3, 1, 3):
+              problems.append(f"semver {version} is older than 3.1.3: regenerate publish.txt with overrides.txt")
+          sys.exit("\n".join(problems) or None)
 
       - name: Start comfy-cli
         run: comfy --skip-prompt --no-enable-telemetry env

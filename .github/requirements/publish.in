@@ -1,6 +1,8 @@
 # The CLI that publishes this node to the Comfy Registry (.github/workflows/publish.yml).
 # Pin an exact reviewed release, then regenerate publish.txt from the repository root:
-#   uv pip compile --generate-hashes --python-version 3.12 --python-platform linux .github/requirements/publish.in -o .github/requirements/publish.txt
+#   uv pip compile --generate-hashes --python-version 3.12 --python-platform linux --override .github/requirements/overrides.txt .github/requirements/publish.in -o .github/requirements/publish.txt
+# overrides.txt raises a dependency past a range comfy-cli declares, so the
+# workflows install the lock with --no-deps and the Check workflow runs pip check.
 comfy-cli==1.29.0
 
 # Security floors for two of its dependencies. Both drop the emSign ECC Root CA - G3,
