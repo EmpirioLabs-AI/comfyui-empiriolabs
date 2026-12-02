@@ -310,9 +310,9 @@ click==8.5.0 \
     --hash=sha256:255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360 \
     --hash=sha256:ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34
     # via cookiecutter
-comfy-cli==1.22.0 \
-    --hash=sha256:39135e39dda9d4239c7837e863b713693d2afa6b45a5b97a6014642fa55b6640 \
-    --hash=sha256:c0ca9adf8dad94b0c2d5d500c78c3a0977283f6beb43bd68cda01623c0666219
+comfy-cli==1.29.0 \
+    --hash=sha256:13ead00f10aa91ad46d9407c7bee5d99ce9b26931de8aec8c5f6f9c34f8c20ad \
+    --hash=sha256:a4a52835065af64e437fb73f5b74d8272c8b20ec586b48088a8f74949afab913
     # via -r publish.in
 cookiecutter==2.7.1 \
     --hash=sha256:ca7bb7bc8c6ff441fbf53921b5537668000e38d56e28d763a1b73975c66c6138 \
