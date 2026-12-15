@@ -3,7 +3,7 @@
 #   uv pip compile --generate-hashes --python-version 3.12 --python-platform linux --override .github/requirements/overrides.txt .github/requirements/publish.in -o .github/requirements/publish.txt
 # overrides.txt raises a dependency past a range comfy-cli declares, so the
 # workflows install the lock with --no-deps and the Check workflow runs pip check.
-comfy-cli==1.29.0
+comfy-cli==1.31.0
 
 # Security floors for two of its dependencies. Both drop the emSign ECC Root CA - G3,
 # whose intermediate CA keys were compromised: uv 0.13.4 (GHSA-hq85-5cpj-mr62) and
