@@ -1,13 +1,13 @@
 # The CLI that publishes this node to the Comfy Registry (.github/workflows/publish.yml).
 # Pin an exact reviewed release, then regenerate publish.txt from the repository root:
-#   uv pip compile --generate-hashes --python-version 3.12 --python-platform linux --override .github/requirements/overrides.txt .github/requirements/publish.in -o .github/requirements/publish.txt
-# overrides.txt raises a dependency past a range comfy-cli declares, so the
-# workflows install the lock with --no-deps and the Check workflow runs pip check.
-comfy-cli==1.29.0
+#   uv pip compile --generate-hashes --python-version 3.12 --python-platform linux .github/requirements/publish.in -o .github/requirements/publish.txt
+comfy-cli==1.33.0
 
-# Security floors for two of its dependencies. Both drop the emSign ECC Root CA - G3,
-# whose intermediate CA keys were compromised: uv 0.13.4 (GHSA-hq85-5cpj-mr62) and
-# certifi 2026.10.19 (GHSA-6q48-6c7w-9gw2). Keep these minimum versions
-# when regenerating the hash lock; there is no release-age waiting period.
-uv>=0.13.10
+# Security floors for three of its dependencies. uv 0.13.4 (GHSA-hq85-5cpj-mr62) and
+# certifi 2026.10.19 (GHSA-6q48-6c7w-9gw2) drop the emSign ECC Root CA - G3, whose
+# intermediate CA keys were compromised. semver 3.1.3 fixes GHSA-3qgw-g8j9-rcg4, a
+# ReDoS in Version.bump_build. Keep these minimum versions when regenerating the
+# hash lock; there is no release-age waiting period.
+uv>=0.14.0
 certifi>=2026.11.20
+semver>=3.1.3
